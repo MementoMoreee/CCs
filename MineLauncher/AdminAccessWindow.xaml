@@ -1,0 +1,12 @@
+<Window x:Class="MineLauncher.AdminAccessWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MineLauncher — Администратор" Width="440" Height="360" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#0A0507" Foreground="#FFF1F2">
+ <Grid Margin="28"><StackPanel VerticalAlignment="Center">
+  <TextBlock Text="◆ MineLauncher" Foreground="#FF3048" FontSize="25" FontWeight="Bold"/>
+  <TextBlock x:Name="Heading" Text="Вход администратора" FontSize="22" FontWeight="Bold" Margin="0,18,0,6"/>
+  <TextBlock x:Name="Description" Text="Введите пароль администратора для управления серверами." Foreground="#C7A6AA" TextWrapping="Wrap" Margin="0,0,0,14"/>
+  <PasswordBox x:Name="PasswordBox" Padding="10" Background="#16090B" Foreground="White" BorderBrush="#8D1B2B" Margin="0,0,0,10"/>
+  <PasswordBox x:Name="ConfirmBox" Padding="10" Background="#16090B" Foreground="White" BorderBrush="#8D1B2B" Margin="0,0,0,10" Visibility="Collapsed"/>
+  <TextBlock x:Name="ErrorText" Foreground="#FF5265" TextWrapping="Wrap" Margin="0,0,0,8"/>
+  <Button x:Name="SubmitButton" Content="Войти в админ-панель" Click="Submit_Click" Height="42" Background="#E50924"/>
+  <TextBlock Text="Пароль хранится в виде хеша на этом компьютере." Foreground="#8F777B" FontSize="11" Margin="0,12,0,0"/>
+ </StackPanel></Grid>
+</Window>

@@ -1,0 +1,16 @@
+<Window x:Class="MineLauncher.OfflineLoginWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Оффлайн-вход" Height="260" Width="480" WindowStartupLocation="CenterOwner"
+ Background="{StaticResource Bg}" Foreground="{StaticResource TextMain}" ResizeMode="NoResize">
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <TextBlock Text="Оффлайн-профиль" FontSize="22" FontWeight="Bold"/>
+  <TextBlock Grid.Row="1" Text="Придумай игровой ник. Пароль и аккаунт не нужны." Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,10,0,12"/>
+  <TextBox x:Name="NameBox" Grid.Row="2" FontSize="16" MaxLength="16" VerticalContentAlignment="Center"/>
+  <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+   <Button Content="Отмена" Click="Cancel_Click" Style="{StaticResource GhostButton}" Margin="0,0,8,0"/>
+   <Button Content="Продолжить" Click="Continue_Click"/>
+  </StackPanel>
+ </Grid>
+</Window>

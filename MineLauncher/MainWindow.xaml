@@ -1,0 +1,330 @@
+<Window x:Class="MineLauncher.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="MineLauncher" Height="800" Width="1260" MinHeight="720" MinWidth="1120"
+ WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+ Background="{StaticResource Bg}" Foreground="{StaticResource TextMain}" FontFamily="Segoe UI">
+ <shell:WindowChrome.WindowChrome>
+  <shell:WindowChrome CaptionHeight="64" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </shell:WindowChrome.WindowChrome>
+
+ <Grid x:Name="RootGrid">
+  <Grid.Background>
+   <RadialGradientBrush Center="0.72,0" GradientOrigin="0.72,0" RadiusX="0.75" RadiusY="0.6">
+    <GradientStop Color="#5C0F1B" Offset="0"/><GradientStop Color="#240810" Offset="0.5"/><GradientStop Color="#080506" Offset="1"/>
+   </RadialGradientBrush>
+  </Grid.Background>
+  <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/><RowDefinition Height="46"/></Grid.RowDefinitions>
+
+
+  <!-- ШАПКА -->
+  <Grid Grid.Row="0" Margin="20,0,8,0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <TextBlock Text="◆" FontSize="38" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="0,-4,12,0"/>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock Text="MineLauncher" FontSize="25" FontWeight="Bold"/>
+    </StackPanel>
+   </StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+    <Border Background="#99120809" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="14,8" Margin="0,0,14,0" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Text="♛" FontFamily="Segoe UI Symbol" FontSize="24" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+      <StackPanel><TextBlock x:Name="UserNameText" Text="Гость" FontWeight="SemiBold"/><TextBlock x:Name="UserRoleText" Text="Игрок" FontSize="11" Foreground="{StaticResource TextMuted}"/></StackPanel>
+     </StackPanel>
+    </Border>
+    <Button Style="{StaticResource WinButton}" Content="—" Click="Min_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+    <Button Style="{StaticResource WinButton}" Content="▢" Click="Max_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+    <Button Style="{StaticResource WinButton}" Content="✕" Click="Close_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="0" VerticalAlignment="Bottom" Height="1" Background="{StaticResource LineSoft}"/>
+
+  <!-- ТЕЛО -->
+  <Grid Grid.Row="1" Margin="16,14,16,6">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+   <Border Style="{StaticResource Card}" Padding="12">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Bottom">
+      <TextBlock Text="MineLauncher v2.1.0  |  Admin Panel" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+     </StackPanel>
+     <StackPanel>
+      <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="home" IsChecked="True" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="⌂" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Главная"/></StackPanel></RadioButton>
+      <RadioButton x:Name="NavServers" Style="{StaticResource NavItem}" Tag="servers" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="▤" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Серверы"/></StackPanel></RadioButton>
+      <RadioButton x:Name="NavLan" Style="{StaticResource NavItem}" Tag="lan" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="⇄" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Локальная сеть"/></StackPanel></RadioButton>
+      <RadioButton x:Name="NavProfile" Style="{StaticResource NavItem}" Tag="profile" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="♙" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Профиль"/></StackPanel></RadioButton>
+      <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" Tag="settings" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Настройки"/></StackPanel></RadioButton>
+      <RadioButton x:Name="NavAdmin" Style="{StaticResource NavItem}" Tag="admin" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="◆" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Админ-панель"/><Border Background="#5A1620" CornerRadius="8" Padding="6,1" Margin="8,2,0,0"><TextBlock Text="ADMIN" FontSize="9" Foreground="#FF8795"/></Border></StackPanel></RadioButton>
+      <RadioButton x:Name="NavLogs" Style="{StaticResource NavItem}" Tag="logs" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="≣" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Логи"/></StackPanel></RadioButton>
+      <RadioButton x:Name="NavTools" Style="{StaticResource NavItem}" Tag="tools" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="✦" FontFamily="Segoe UI Symbol" Width="30" FontSize="18"/><TextBlock Text="Инструменты"/></StackPanel></RadioButton>
+      <Button Style="{StaticResource GhostButton}" Content="⏻   Выйти" Click="Close_Click" Margin="0,22,0,0" HorizontalAlignment="Stretch" Background="Transparent" BorderBrush="Transparent" Foreground="{StaticResource TextMuted}"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+
+   <Grid Grid.Column="2">
+    <!-- ===== ГЛАВНАЯ (в стиле KLauncher) ===== -->
+    <Grid x:Name="HomePage">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="340"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="14"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+     <Border Style="{StaticResource Card}" Background="#99120809">
+      <StackPanel>
+       <TextBlock Text="Добро пожаловать," FontSize="18" Foreground="{StaticResource TextMuted}"/>
+       <TextBlock x:Name="WelcomeName" Text="игрок" FontSize="28" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+      </StackPanel>
+     </Border>
+
+     <Border Grid.Row="2" Style="{StaticResource Card}">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+        <TextBlock Text="✦" FontFamily="Segoe UI Symbol" FontSize="26" Foreground="{StaticResource Accent}" Margin="0,0,12,0" VerticalAlignment="Center"/>
+        <StackPanel><TextBlock Text="Новости" FontSize="20" FontWeight="Bold"/><TextBlock Text="Что нового в лаунчере" FontSize="12" Foreground="{StaticResource TextMuted}"/></StackPanel>
+       </StackPanel>
+       <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="NewsList"><ItemsControl.ItemTemplate><DataTemplate>
+         <Border Background="#66120809" BorderBrush="{StaticResource LineSoft}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+          <StackPanel>
+           <Grid>
+            <StackPanel Orientation="Horizontal">             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/></StackPanel>
+            <TextBlock Text="{Binding Date}" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+           </Grid>
+           <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="#E7C9CC" FontSize="13" Margin="0,6,0,0"/>
+          </StackPanel>
+         </Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+       </ScrollViewer>
+      </DockPanel>
+     </Border>
+
+     <StackPanel Grid.Column="2" Grid.RowSpan="3">
+      <Border Style="{StaticResource Card}" Background="#99120809">
+       <StackPanel>
+        <TextBlock Text="Играть" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+        <TextBlock Text="Версия Minecraft" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+        <ComboBox x:Name="HomeVersionBox" Margin="0,4,0,14" SelectionChanged="HomeVersionBox_SelectionChanged"/>
+        <Button x:Name="HomePlayButton" Content="▶  Играть" Click="HomePlay_Click" Height="48" FontSize="16" Margin="0"/>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+    </Grid>
+
+    <!-- ===== СЕРВЕРЫ ===== -->
+    <Grid x:Name="ServersPage" Visibility="Collapsed">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <Border x:Name="CreatePanel" Style="{StaticResource Card}" Background="#99120809" Visibility="Collapsed" Margin="0,0,0,14">
+      <StackPanel>
+       <TextBlock Text="Создание сервера" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="Название сервера" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="NewNameBox" Margin="0,4,0,0" Tag="Например, Выживание с друзьями"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="IP / Адрес" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="NewAddrBox" Text="localhost:25565" Margin="0,4,0,0"/></StackPanel>
+       </Grid>
+       <Grid Margin="0,10,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="Версия Minecraft" FontSize="12" Foreground="{StaticResource TextMuted}"/><ComboBox x:Name="NewVersionBox" Margin="0,4,0,0"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="Тип сервера" FontSize="12" Foreground="{StaticResource TextMuted}"/><ComboBox x:Name="NewTypeBox" Margin="0,4,0,0"/></StackPanel>
+        <Button Grid.Column="4" Content="⚡  Создать сервер" Click="CreateServer_Click" Height="40" VerticalAlignment="Bottom" Margin="0"/>
+       </Grid>
+      </StackPanel>
+     </Border>
+
+     <Border Grid.Row="1" Style="{StaticResource Card}">
+      <DockPanel>
+       <Grid DockPanel.Dock="Top">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="▤" FontFamily="Segoe UI Symbol" FontSize="30" Foreground="{StaticResource Accent}" Margin="0,0,14,0"/>
+         <StackPanel><TextBlock Text="Управление серверами" FontSize="20" FontWeight="Bold"/></StackPanel></StackPanel>
+        <Button Content="＋  Добавить сервер" HorizontalAlignment="Right" VerticalAlignment="Center" Click="AddServerTop_Click" Padding="18,10"/>
+       </Grid>
+       <Grid DockPanel.Dock="Top" Margin="0,16,0,12">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="0"/><ColumnDefinition Width="0"/><ColumnDefinition Width="10"/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="SearchBox" TextChanged="Filter_Changed" Tag="🔍  Поиск по названию, IP или версии"/>
+        <ComboBox x:Name="FilterVersionBox" Grid.Column="2" Visibility="Collapsed" SelectionChanged="Filter_Changed"/>
+        <ComboBox x:Name="FilterStatusBox" Grid.Column="4" SelectionChanged="Filter_Changed"/>
+       </Grid>
+       <TextBlock x:Name="TotalText" DockPanel.Dock="Bottom" Text="Всего серверов: 0" Foreground="{StaticResource TextMuted}" FontSize="12" Margin="0,8,0,0"/>
+       <Grid x:Name="TableHeader" DockPanel.Dock="Top" Margin="13,0,13,6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="150"/><ColumnDefinition Width="150"/><ColumnDefinition Width="76"/><ColumnDefinition Width="92"/><ColumnDefinition Width="84"/></Grid.ColumnDefinitions>
+        <TextBlock Text="Название" Foreground="{StaticResource TextMuted}" FontSize="12"/>
+        <TextBlock Grid.Column="1" Text="IP / Адрес" Foreground="{StaticResource TextMuted}" FontSize="12"/>
+        <TextBlock Grid.Column="2" Text="Версия" Foreground="{StaticResource TextMuted}" FontSize="12"/>
+        <TextBlock Grid.Column="3" Text="Статус" Foreground="{StaticResource TextMuted}" FontSize="12"/>
+        <TextBlock Grid.Column="4" Text="Действия" Foreground="{StaticResource TextMuted}" FontSize="12"/>
+       </Grid>
+       <ScrollViewer VerticalScrollBarVisibility="Auto" ScrollChanged="ServersScroll_Changed">
+        <ItemsControl x:Name="ServerItems">
+         <ItemsControl.ItemTemplate><DataTemplate>
+          <Border Background="#66120809" BorderBrush="{Binding RowBorder}" BorderThickness="1" CornerRadius="10" Margin="0,0,0,10" Padding="12,10" Cursor="Hand" MouseLeftButtonUp="RowSelect_Click">
+           <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="150"/><ColumnDefinition Width="150"/><ColumnDefinition Width="76"/><ColumnDefinition Width="92"/><ColumnDefinition Width="84"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+             <StackPanel VerticalAlignment="Center" MaxWidth="260"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/></StackPanel>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="{Binding Address}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#E7C9CC" Margin="0,0,8,0"/>
+            <Border Grid.Column="2" Background="#3A0F16" CornerRadius="6" Padding="9,5" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="{Binding MinecraftVersion}" FontSize="12"/></Border>
+            <Border Grid.Column="3" Background="{Binding StatusBg}" CornerRadius="6" Padding="9,5" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12"/></Border>
+            <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+             <Button Style="{StaticResource IconButton}" Content="✎" ToolTip="Изменить" Click="RowEdit_Click"/>
+             <Button Style="{StaticResource IconButton}" Content="▶" ToolTip="Играть" Click="RowPlay_Click" Background="#E50924"/>
+            </StackPanel>
+           </Grid>
+          </Border>
+         </DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </ScrollViewer>
+      </DockPanel>
+     </Border>
+    </Grid>
+
+    <!-- ===== ЛОКАЛЬНАЯ СЕТЬ ===== -->
+    <ScrollViewer x:Name="LanPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="0,0,6,0" MaxWidth="760" HorizontalAlignment="Left">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+       <RadioButton x:Name="LanTabRelay" Style="{StaticResource NavItem}" IsChecked="True" Checked="LanTab_Checked" Margin="0,0,8,0" Content="Релей-комната"/>
+       <RadioButton x:Name="LanTabServer" Style="{StaticResource NavItem}" Checked="LanTab_Checked" Margin="0,0,8,0" Content="Свой сервер"/>
+       <RadioButton x:Name="LanTabNet" Style="{StaticResource NavItem}" Checked="LanTab_Checked" Content="Сеть и игры"/>
+      </StackPanel>
+      <StackPanel>
+       <Border x:Name="LanRelayPanel" Style="{StaticResource Card}">
+        <StackPanel>
+         <TextBlock Text="Релей-комната (без VPN)" FontSize="20" FontWeight="Bold"/>
+         <TextBlock Text="Хост открывает комнату на релее — друзья подключаются по её названию. Релей — программа из папки Relay, её нужно запустить на ПК или сервере с открытым портом." Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,12"/>
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock Text="Адрес релея" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="RelayAddrBox" Margin="0,4,0,0" Tag="host:25600"/></StackPanel>
+          <StackPanel Grid.Column="2"><TextBlock Text="Комната" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="RelayRoomBox" Margin="0,4,0,0" MaxLength="32" Tag="my-room"/></StackPanel>
+         </Grid>
+         <Grid Margin="0,12,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Background="#66120809" BorderBrush="{StaticResource LineSoft}" BorderThickness="1" CornerRadius="10" Padding="14">
+           <StackPanel>
+            <TextBlock Text="Я хост" FontWeight="SemiBold" FontSize="15"/>
+            <TextBlock Text="Порт моего Minecraft-сервера" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,8,0,0"/>
+            <TextBox x:Name="RelayHostPortBox" Margin="0,4,0,0" Text="25565"/>
+            <Button x:Name="RelayHostButton" Content="▶  Открыть комнату" Click="RelayHost_Click" Margin="0,10,0,0"/>
+           </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Background="#66120809" BorderBrush="{StaticResource LineSoft}" BorderThickness="1" CornerRadius="10" Padding="14">
+           <StackPanel>
+            <TextBlock Text="Я подключаюсь" FontWeight="SemiBold" FontSize="15"/>
+            <TextBlock Text="Локальный порт (адрес localhost:порт)" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,8,0,0"/>
+            <TextBox x:Name="RelayJoinPortBox" Margin="0,4,0,0" Text="25570"/>
+            <Button x:Name="RelayJoinButton" Content="⇄  Подключиться" Click="RelayJoin_Click" Margin="0,10,0,0"/>
+           </StackPanel>
+          </Border>
+         </Grid>
+         <TextBlock x:Name="RelayStatusText" Foreground="{StaticResource Green}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+        </StackPanel>
+       </Border>
+
+       <Border x:Name="LanServerPanel" Style="{StaticResource Card}" Visibility="Collapsed">
+        <StackPanel>
+         <TextBlock Text="Свой сервер для друзей" FontSize="20" FontWeight="Bold"/>
+         <TextBlock Text="Встроенный сервер Minecraft: запусти его, затем открой комнату выше или дай друзьям адрес из списка справа." Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,12"/>
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="90"/><ColumnDefinition Width="10"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock Text="Версия" FontSize="12" Foreground="{StaticResource TextMuted}"/><ComboBox x:Name="HostVersionBox" Margin="0,4,0,0"/></StackPanel>
+          <StackPanel Grid.Column="2"><TextBlock Text="Порт" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="HostPortBox" Text="25565" Margin="0,4,0,0"/></StackPanel>
+          <StackPanel Grid.Column="4"><TextBlock Text="RAM, МБ" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="HostRamBox" Text="2048" Margin="0,4,0,0"/></StackPanel>
+         </Grid>
+         <TextBlock Text="Название (MOTD)" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,10,0,0"/><TextBox x:Name="HostMotdBox" Margin="0,4,0,0"/>
+         <CheckBox x:Name="HostOfflineCheck" Content="Разрешить игроков без лицензии (online-mode=false)" IsChecked="True" Margin="0,10,0,6"/>
+         <Button x:Name="HostStartButton" Content="▶  Запустить сервер" Click="HostStart_Click" Padding="14,12"/>
+         <TextBlock x:Name="HostJoinText" Foreground="{StaticResource Green}" TextWrapping="Wrap" Margin="0,8,0,8"/>
+         <TextBox x:Name="ConsoleBox" Height="180" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" Background="#CC050304"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+
+      <StackPanel x:Name="LanNetPanel" Visibility="Collapsed">
+       <Border Style="{StaticResource Card}">
+        <StackPanel>
+         <TextBlock Text="Моя сеть" FontSize="20" FontWeight="Bold"/>
+         <TextBlock Text="Адреса, по которым друзья смогут подключиться." Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,12"/>
+         <ItemsControl x:Name="AdaptersList"><ItemsControl.ItemTemplate><DataTemplate>
+          <Border Background="#66120809" BorderBrush="{StaticResource LineSoft}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+           <StackPanel><TextBlock Text="{Binding Address}" FontWeight="SemiBold" FontSize="15"/><TextBlock Text="{Binding Kind}" Foreground="{StaticResource AccentSoft}" FontSize="12"/><TextBlock Text="{Binding Name}" Foreground="{StaticResource TextMuted}" FontSize="11" TextTrimming="CharacterEllipsis"/></StackPanel>
+          </Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+         <Button x:Name="RadminButton" Content="Открыть Radmin VPN" Click="Radmin_Click"/>
+         <Button Style="{StaticResource GhostButton}" Content="⟳  Обновить адаптеры" Click="RefreshAdapters_Click"/>
+         <TextBlock x:Name="RadminHint" Foreground="{StaticResource TextMuted}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+        </StackPanel>
+       </Border>
+       <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+        <StackPanel>
+         <TextBlock Text="Игры в сети" FontSize="20" FontWeight="Bold"/>
+         <TextBlock Text="Миры, открытые друзьями через «Открыть для сети»." Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,10"/>
+         <ListBox x:Name="LanGamesList" MinHeight="80" MaxHeight="150"><ListBox.ItemTemplate><DataTemplate><StackPanel Margin="4,3"><TextBlock Text="{Binding Title}" FontWeight="SemiBold"/><TextBlock Text="{Binding Address}" FontSize="12" Foreground="{StaticResource TextMuted}"/></StackPanel></DataTemplate></ListBox.ItemTemplate></ListBox>
+         <Button Content="＋  Добавить в список" Click="LanAdd_Click" Margin="0,8,0,4"/>
+         <TextBlock Text="Подключиться по IP" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,8,0,4"/>
+         <TextBox x:Name="JoinIpBox" Tag="например 26.12.34.56:25565"/>
+         <Button Style="{StaticResource GhostButton}" Content="Добавить адрес" Click="JoinIp_Click"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+     </StackPanel>
+    </ScrollViewer>
+
+    <!-- ===== ПРОФИЛЬ ===== -->
+    <Border x:Name="ProfilePage" Style="{StaticResource Card}" Visibility="Collapsed">
+     <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+      <TextBlock Text="Профиль и скин" FontSize="26" FontWeight="Bold"/>
+      <TextBlock x:Name="ProfileStatus" Text="Профиль не выбран." Foreground="{StaticResource TextMuted}" Margin="0,4,0,18"/>
+      <TextBlock Text="Игровой ник (латиница, цифры, _ ; 3–16 символов)" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="ProfileNameBox" Margin="0,4,0,12" MaxLength="16"/>
+      <TextBlock Text="Ссылка на PNG-скин (пока только сохраняется)" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="SkinUrlBox" Margin="0,4,0,14"/>
+      <StackPanel Orientation="Horizontal">
+       <Button Content="Сохранить / войти оффлайн" Click="OfflineLogin_Click" Margin="0,0,8,0"/>
+       <Button Style="{StaticResource GhostButton}" Content="Войти через Microsoft" Click="MsLogin_Click"/>
+      </StackPanel>
+      <TextBlock Text="Оффлайн-профиль работает на LAN-серверах и серверах без проверки лицензии. Скин из ссылки пока не применяется к клиенту автоматически." Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0"/>
+     </StackPanel>
+    </Border>
+
+    <!-- ===== НАСТРОЙКИ ===== -->
+    <Border x:Name="SettingsPage" Style="{StaticResource Card}" Visibility="Collapsed">
+     <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+      <TextBlock Text="Настройки лаунчера" FontSize="26" FontWeight="Bold" Margin="0,0,0,18"/>
+      <TextBlock Text="Оперативная память для игры (МБ, 2048–32768)" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="RamBox" Margin="0,4,0,12"/>
+      <TextBlock Text="Свой путь к java.exe (необязательно, обычно пусто)" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="JavaBox" Margin="0,4,0,12"/>
+      <TextBlock Text="CurseForge API key (для модов)" FontSize="12" Foreground="{StaticResource TextMuted}"/><TextBox x:Name="ApiKeyBox" Margin="0,4,0,14"/>
+      <Button Content="Сохранить настройки" Click="SaveSettings_Click" HorizontalAlignment="Left"/>
+     </StackPanel>
+    </Border>
+
+    <!-- ===== ЛОГИ ===== -->
+    <Border x:Name="LogsPage" Style="{StaticResource Card}" Visibility="Collapsed">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <DockPanel>
+       <TextBlock DockPanel.Dock="Top" Text="Логи запуска" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+       <StackPanel DockPanel.Dock="Bottom"><Button Content="⟳  Обновить" Click="RefreshLogs_Click"/><Button Style="{StaticResource GhostButton}" Content="Открыть папку" Click="OpenLogs_Click"/></StackPanel>
+       <ListBox x:Name="LogFilesList" SelectionChanged="LogFilesList_SelectionChanged"/>
+      </DockPanel>
+      <TextBox x:Name="LogText" Grid.Column="2" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" Background="#CC050304"/>
+     </Grid>
+    </Border>
+
+    <!-- ===== ИНСТРУМЕНТЫ ===== -->
+    <Border x:Name="ToolsPage" Style="{StaticResource Card}" Visibility="Collapsed">
+     <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+      <TextBlock Text="Инструменты" FontSize="26" FontWeight="Bold" Margin="0,0,0,18"/>
+      <TextBlock Text="Сервер / сборка" FontSize="12" Foreground="{StaticResource TextMuted}"/><ComboBox x:Name="ToolsServerBox" DisplayMemberPath="Name" Margin="0,4,0,12"/>
+      <Button Style="{StaticResource GhostButton}" Content="Открыть папку игры" Click="OpenInstanceDir_Click" HorizontalAlignment="Left"/>
+      <Button Style="{StaticResource GhostButton}" Content="Открыть папку лаунчера" Click="OpenLauncherDir_Click" HorizontalAlignment="Left"/>
+      <Button Style="{StaticResource GhostButton}" Content="Проверить Java" Click="CheckJava_Click" HorizontalAlignment="Left"/>
+      <Button Content="Переустановить клиент (если игра вылетает)" Click="Reinstall_Click" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+      <TextBlock Text="Удаляет versions, libraries и runtime выбранного сервера. Миры, настройки и моды не затрагиваются. При следующем запуске всё скачается заново." Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </Grid>
+
+  <!-- ПОДВАЛ: прогресс запуска -->
+  <Grid Grid.Row="2" Margin="32,0,32,10">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+   <TextBlock x:Name="StatusText" Text="Готов к работе." Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+   <ProgressBar x:Name="Progress" Grid.Column="1" Height="6" Minimum="0" Maximum="100" VerticalAlignment="Center"/>
+  </Grid>
+ </Grid>
+</Window>

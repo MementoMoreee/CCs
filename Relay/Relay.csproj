@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MineLauncherRelay</RootNamespace>
+    <AssemblyName>MineLauncherRelay</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Общий протокол с лаунчером -->
+    <Compile Include="..\MineLauncher\Services\RelayProtocol.cs" Link="RelayProtocol.cs" />
+  </ItemGroup>
+</Project>
