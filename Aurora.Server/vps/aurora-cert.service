@@ -1,0 +1,14 @@
+[Unit]
+Description=Renew Aurora Link IP certificate
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/aurora-link/ip
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/aurora-link/https.sh --renew
+TimeoutStartSec=20min
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+MemoryMax=180M

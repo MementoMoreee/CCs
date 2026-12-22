@@ -13,21 +13,9 @@ public static class JsonStore
     public static List<ServerEntry> LoadServers()
     {
         Directory.CreateDirectory(Root);
-        if (!File.Exists(ServersPath))
-        {
-            var starter = new List<ServerEntry> {
-                new() { Name = "Мой SMP", Address = "play.example.net:25565", MinecraftVersion = "1.21.1", Description = "Добавь свой адрес в настройках сервера.", Tags = "Выживание • Дружеское сообщество" }
-            };
-            SaveServers(starter);
-            return starter;
-        }
+        if (!File.Exists(ServersPath)) return new();
         try { return JsonSerializer.Deserialize<List<ServerEntry>>(File.ReadAllText(ServersPath)) ?? new(); }
         catch { return new(); }
-    }
-    public static void SaveServers(List<ServerEntry> servers)
-    {
-        Directory.CreateDirectory(Root);
-        File.WriteAllText(ServersPath, JsonSerializer.Serialize(servers, Options));
     }
     public static LauncherSettings LoadSettings()
     {

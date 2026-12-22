@@ -1,0 +1,33 @@
+[Unit]
+Description=Aurora Link API
+After=network.target
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/aurora-link/app
+StateDirectory=aurora-link
+StateDirectoryMode=0700
+UMask=0077
+LoadCredential=group:/etc/aurora-link/group
+Environment=Aurora__PasswordFile=%d/group
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5187
+Environment=Logging__LogLevel__Default=Warning
+Environment=DOTNET_PROCESSOR_COUNT=1
+Environment=DOTNET_EnableDiagnostics=0
+ExecStart=/opt/aurora-link/runtime/dotnet /opt/aurora-link/app/Aurora.Server.dll
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=45
+MemoryHigh=140M
+MemoryMax=208M
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+[Install]
+WantedBy=multi-user.target

@@ -3,19 +3,19 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  StartupUri="MainWindow.xaml">
  <Application.Resources>
-  <SolidColorBrush x:Key="Bg" Color="#080506"/>
-  <SolidColorBrush x:Key="Panel" Color="#E6120809"/>
-  <SolidColorBrush x:Key="Panel2" Color="#1A0A0D"/>
-  <SolidColorBrush x:Key="Accent" Color="#E50924"/>
-  <SolidColorBrush x:Key="AccentSoft" Color="#FF5265"/>
-  <SolidColorBrush x:Key="Line" Color="#7D1020"/>
-  <SolidColorBrush x:Key="LineSoft" Color="#4B111B"/>
-  <SolidColorBrush x:Key="TextMain" Color="#FFF1F2"/>
-  <SolidColorBrush x:Key="TextMuted" Color="#C7A6AA"/>
-  <SolidColorBrush x:Key="Field" Color="#120708"/>
-  <SolidColorBrush x:Key="Green" Color="#3DDC84"/>
+  <SolidColorBrush x:Key="Bg" Color="#080F20"/>
+  <SolidColorBrush x:Key="Panel" Color="#E6101D33"/>
+  <SolidColorBrush x:Key="Panel2" Color="#13243C"/>
+  <SolidColorBrush x:Key="Accent" Color="#1766B1"/>
+  <SolidColorBrush x:Key="AccentSoft" Color="#6BE6DA"/>
+  <SolidColorBrush x:Key="Line" Color="#366682"/>
+  <SolidColorBrush x:Key="LineSoft" Color="#284360"/>
+  <SolidColorBrush x:Key="TextMain" Color="#F0F8FF"/>
+  <SolidColorBrush x:Key="TextMuted" Color="#AEC6DD"/>
+  <SolidColorBrush x:Key="Field" Color="#0B1527"/>
+  <SolidColorBrush x:Key="Green" Color="#50E9B3"/>
 
-  <!-- Кнопка по умолчанию (красная) -->
+  <!-- Кнопка по умолчанию -->
   <Style TargetType="Button">
    <Setter Property="Foreground" Value="White"/>
    <Setter Property="Background" Value="{StaticResource Accent}"/>
@@ -39,7 +39,7 @@
    </Setter>
   </Style>
   <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Background" Value="#1A0A0D"/>
+   <Setter Property="Background" Value="#13243C"/>
    <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
   </Style>
   <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
@@ -63,10 +63,10 @@
       <ContentPresenter/>
      </Border>
      <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#2A0C12"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#152C46"/></Trigger>
       <Trigger Property="IsChecked" Value="True">
-       <Setter TargetName="Bd" Property="Background" Value="#3A0F18"/>
-       <Setter TargetName="Bd" Property="BorderBrush" Value="#E50924"/>
+       <Setter TargetName="Bd" Property="Background" Value="#193650"/>
+       <Setter TargetName="Bd" Property="BorderBrush" Value="#1766B1"/>
        <Setter Property="Foreground" Value="White"/>
       </Trigger>
      </ControlTemplate.Triggers>
@@ -86,26 +86,26 @@
   <Style TargetType="TextBox">
    <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
    <Setter Property="Background" Value="{StaticResource Field}"/>
-   <Setter Property="BorderBrush" Value="#5A1620"/>
+   <Setter Property="BorderBrush" Value="#245879"/>
    <Setter Property="BorderThickness" Value="1"/>
    <Setter Property="FontSize" Value="14"/>
    <Setter Property="MinHeight" Value="40"/>
    <Setter Property="Padding" Value="12,6"/>
    <Setter Property="CaretBrush" Value="White"/>
-   <Setter Property="SelectionBrush" Value="#E50924"/>
+   <Setter Property="SelectionBrush" Value="#1766B1"/>
    <Setter Property="Template">
     <Setter.Value><ControlTemplate TargetType="TextBox">
      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
       <Grid>
        <ScrollViewer x:Name="PART_ContentHost" Focusable="False"/>
-       <TextBlock x:Name="Ph" Text="{TemplateBinding Tag}" Foreground="#8A6B70" IsHitTestVisible="False" Visibility="Collapsed"
+       <TextBlock x:Name="Ph" Text="{TemplateBinding Tag}" Foreground="#819AB2" IsHitTestVisible="False" Visibility="Collapsed"
                   VerticalAlignment="Center" Margin="2,0,0,0" TextTrimming="CharacterEllipsis"/>
       </Grid>
      </Border>
      <ControlTemplate.Triggers>
       <Trigger Property="Text" Value=""><Setter TargetName="Ph" Property="Visibility" Value="Visible"/></Trigger>
       <Trigger Property="AcceptsReturn" Value="False"><Setter TargetName="PART_ContentHost" Property="VerticalAlignment" Value="Center"/></Trigger>
-      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#E50924"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#1766B1"/></Trigger>
       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.5"/></Trigger>
      </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value>
@@ -120,8 +120,8 @@
     <Setter.Value><ControlTemplate TargetType="ComboBoxItem">
      <Border x:Name="Bd" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
      <ControlTemplate.Triggers>
-      <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#5A1620"/></Trigger>
-      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="#7D1020"/></Trigger>
+      <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#245879"/></Trigger>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="#366682"/></Trigger>
      </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value>
    </Setter>
@@ -135,14 +135,14 @@
      <Grid>
       <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Focusable="False">
        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
-        <Border Background="#120708" BorderBrush="#5A1620" BorderThickness="1" CornerRadius="8"/>
+        <Border Background="#0B1527" BorderBrush="#245879" BorderThickness="1" CornerRadius="8"/>
        </ControlTemplate></ToggleButton.Template>
       </ToggleButton>
       <ContentPresenter IsHitTestVisible="False" Margin="12,0,32,0" VerticalAlignment="Center" HorizontalAlignment="Left"
         Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
-      <Path IsHitTestVisible="False" Data="M0,0 L4,4 8,0" Stroke="#C7A6AA" StrokeThickness="1.6" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+      <Path IsHitTestVisible="False" Data="M0,0 L4,4 8,0" Stroke="#AEC6DD" StrokeThickness="1.6" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
       <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
-       <Border Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="280" Background="#150809" BorderBrush="#7D1020" BorderThickness="1" CornerRadius="8" Margin="0,3,0,0">
+       <Border Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="280" Background="#0F192D" BorderBrush="#366682" BorderThickness="1" CornerRadius="8" Margin="0,3,0,0">
         <ScrollViewer><StackPanel IsItemsHost="True"/></ScrollViewer>
        </Border>
       </Popup>
@@ -153,8 +153,8 @@
 
   <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{StaticResource TextMain}"/><Setter Property="Margin" Value="0,6"/></Style>
   <Style TargetType="ListBox">
-   <Setter Property="Background" Value="{StaticResource Field}"/><Setter Property="BorderBrush" Value="#5A1620"/><Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+   <Setter Property="Background" Value="{StaticResource Field}"/><Setter Property="BorderBrush" Value="#245879"/><Setter Property="Foreground" Value="{StaticResource TextMain}"/>
   </Style>
-  <Style TargetType="ProgressBar"><Setter Property="Foreground" Value="{StaticResource Accent}"/><Setter Property="Background" Value="#2A1216"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style TargetType="ProgressBar"><Setter Property="Foreground" Value="{StaticResource Accent}"/><Setter Property="Background" Value="#172B44"/><Setter Property="BorderThickness" Value="0"/></Style>
  </Application.Resources>
 </Application>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Aurora.Server/Aurora.Server.csproj" />
+    <Compile Include="../MineLauncher/Services/AuroraConnection.cs" Link="AuroraConnection.cs" />
+    <Compile Include="../MineLauncher/Services/LanService.cs" Link="LanService.cs" />
+    <Compile Include="../MineLauncher/Services/PackStore.cs" Link="PackStore.cs" />
+    <Compile Include="../MineLauncher/Services/FriendWorlds.cs" Link="FriendWorlds.cs" />
+  </ItemGroup>
+</Project>

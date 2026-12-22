@@ -3,14 +3,8 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.IO;
 
 namespace MineLauncher.Services;
-
-public sealed record NetAdapterInfo(string Name, string Address, string Kind)
-{
-    public string Display => $"{Address}   ·   {Kind}";
-}
 
 public sealed class LanGame
 {
@@ -24,45 +18,16 @@ public sealed class LanGame
 
 public static class NetworkInfo
 {
-    public static List<NetAdapterInfo> GetAdapters()
+    public static HashSet<string> LocalAddresses()
     {
-        var list = new List<NetAdapterInfo>();
-        try
+        var addresses = new HashSet<string> { "127.0.0.1" };
+        foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
         {
-            foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
-            {
-                if (nic.OperationalStatus != OperationalStatus.Up || nic.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
-                foreach (var ua in nic.GetIPProperties().UnicastAddresses)
-                {
-                    if (ua.Address.AddressFamily != AddressFamily.InterNetwork) continue;
-                    var ip = ua.Address.ToString();
-                    if (ip.StartsWith("169.254.")) continue;
-                    list.Add(new NetAdapterInfo(nic.Name, ip, Classify(nic.Description + " " + nic.Name, ip)));
-                }
-            }
+            if (nic.OperationalStatus != OperationalStatus.Up) continue;
+            foreach (var a in nic.GetIPProperties().UnicastAddresses)
+                if (a.Address.AddressFamily == AddressFamily.InterNetwork) addresses.Add(a.Address.ToString());
         }
-        catch { }
-        return list.OrderBy(a => a.Kind == "Radmin VPN" ? 0 : a.Kind == "Локальная сеть" ? 1 : 2).ToList();
-    }
-
-    private static string Classify(string text, string ip)
-    {
-        if (text.Contains("Radmin", StringComparison.OrdinalIgnoreCase) || ip.StartsWith("26.")) return "Radmin VPN";
-        if (text.Contains("Hamachi", StringComparison.OrdinalIgnoreCase) || ip.StartsWith("25.")) return "Hamachi";
-        if (text.Contains("ZeroTier", StringComparison.OrdinalIgnoreCase)) return "ZeroTier";
-        if (text.Contains("Tailscale", StringComparison.OrdinalIgnoreCase) || ip.StartsWith("100.")) return "Tailscale";
-        if (ip.StartsWith("192.168.") || ip.StartsWith("10.") || Regex.IsMatch(ip, @"^172\.(1[6-9]|2\d|3[01])\.")) return "Локальная сеть";
-        return "Сеть";
-    }
-
-    public static string? FindRadmin()
-    {
-        var candidates = new[]
-        {
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Radmin VPN", "RadminVPN.exe"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Radmin VPN", "RadminVPN.exe"),
-        };
-        return candidates.FirstOrDefault(File.Exists);
+        return addresses;
     }
 }
 
@@ -82,9 +47,9 @@ public sealed class LanDiscovery : IDisposable
             _udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
             _udp.Client.Bind(new IPEndPoint(IPAddress.Any, 4445));
             var group = IPAddress.Parse("224.0.2.60");
-            foreach (var a in NetworkInfo.GetAdapters())
+            foreach (var a in NetworkInfo.LocalAddresses())
             {
-                try { _udp.JoinMulticastGroup(group, IPAddress.Parse(a.Address)); } catch { }
+                try { _udp.JoinMulticastGroup(group, IPAddress.Parse(a)); } catch { }
             }
             _cts = new CancellationTokenSource();
             _ = LoopAsync(_udp, _cts.Token);
@@ -101,7 +66,7 @@ public sealed class LanDiscovery : IDisposable
             {
                 var res = await udp.ReceiveAsync(ct);
                 var m = rx.Match(Encoding.UTF8.GetString(res.Buffer));
-                if (!m.Success || !int.TryParse(m.Groups[2].Value, out var port)) continue;
+                if (!m.Success || !int.TryParse(m.Groups[2].Value, out var port) || port is < 1 or > 65535) continue;
                 Found?.Invoke(new LanGame { Motd = m.Groups[1].Value, Host = res.RemoteEndPoint.Address.ToString(), Port = port });
             }
             catch (OperationCanceledException) { break; }

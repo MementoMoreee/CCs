@@ -22,15 +22,14 @@ public sealed class RelayHub
 
     public async Task RunAsync(int port, CancellationToken ct)
     {
-        var listener = new TcpListener(IPAddress.Any, port);
+        using var listener = new TcpListener(IPAddress.Any, port);
         listener.Start();
-        ct.Register(listener.Stop);
         Log($"Релей запущен, порт {port}. Ctrl+C — остановить.");
         while (!ct.IsCancellationRequested)
         {
             TcpClient client;
             try { client = await listener.AcceptTcpClientAsync(ct); }
-            catch { break; }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
             RelayProtocol.Tune(client);
             _ = Task.Run(() => HandleAsync(client, ct));
         }
@@ -53,7 +52,6 @@ public sealed class RelayHub
             var cmd = p[0].ToUpperInvariant();
             if (!RelayProtocol.IsValidRoom(p[1])) { await RelayProtocol.WriteLineAsync(s, "ERR bad-room", ct); return; }
             var name = p[1];
-
             switch (cmd)
             {
                 case "HOST": await HostAsync(c, s, name, ct); break;
@@ -126,7 +124,7 @@ public sealed class RelayHub
             await RelayProtocol.WriteLineAsync(s, "OK", ct);
             var n = Interlocked.Increment(ref _sessions);
             Log($"Игрок → «{name}» (сессий: {n})");
-            try { await RelayProtocol.PipeAsync(s, hostSide.GetStream()); }
+            try { await RelayProtocol.PipeAsync(s, hostSide.GetStream(), ct); }
             finally { Interlocked.Decrement(ref _sessions); }
         }
         finally { room.Pending.TryRemove(id, out _); }

@@ -6,10 +6,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>MineLauncher</RootNamespace>
-    <AssemblyName>MineLauncher</AssemblyName>
-    <Version>2.1.0</Version>
+    <AssemblyName>AuroraPlay</AssemblyName>
+    <Product>Aurora Play</Product>
+    <Version>2.5.0</Version>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Services/RelayProtocol.cs" />
+    <Compile Include="../Aurora.Shared/Link.cs" Link="Services/Link.cs" />
     <PackageReference Include="CmlLib.Core" Version="4.0.6" />
     <PackageReference Include="CmlLib.Core.Auth.Microsoft" Version="3.2.2" />
   </ItemGroup>

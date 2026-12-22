@@ -7,7 +7,7 @@ public partial class OfflineLoginWindow : Window
     private void Continue_Click(object sender, RoutedEventArgs e)
     {
         var name = NameBox.Text.Trim();
-        if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^[A-Za-z0-9_]{3,16}$"))
+        if (!Services.Util.IsValidNick(name))
         {
             MessageBox.Show("Ник должен содержать 3–16 символов: латинские буквы, цифры и подчёркивание.");
             return;

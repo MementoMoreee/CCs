@@ -58,13 +58,14 @@ public static class RelayProtocol
     }
 
     /// <summary>Перекачивает данные в обе стороны, пока одна из сторон не закроется. Потоки закрывает вызывающий.</summary>
-    public static async Task PipeAsync(Stream a, Stream b)
+    public static async Task PipeAsync(Stream a, Stream b, CancellationToken ct = default)
     {
-        using var cts = new CancellationTokenSource();
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         var t1 = CopyAsync(a, b, cts.Token);
         var t2 = CopyAsync(b, a, cts.Token);
         await Task.WhenAny(t1, t2);
         cts.Cancel();
+        await Task.WhenAll(t1, t2);
     }
 
     private static async Task CopyAsync(Stream from, Stream to, CancellationToken ct)
